@@ -1,0 +1,16 @@
+[
+  {
+    "RuleID": "reportaudit-hardcoded-credential",
+    "File": "app/reporte_auditoria.py",
+    "StartLine": 21,
+    "Commit": "149783ccbff3847b8e8a03534246711203ad0374",
+    "Fingerprint": "149783ccbff3847b8e8a03534246711203ad0374:app/reporte_auditoria.py:reportaudit-hardcoded-credential:21"
+  },
+  {
+    "RuleID": "reportaudit-hardcoded-credential",
+    "File": "app/reporte_auditoria.py",
+    "StartLine": 22,
+    "Commit": "149783ccbff3847b8e8a03534246711203ad0374",
+    "Fingerprint": "149783ccbff3847b8e8a03534246711203ad0374:app/reporte_auditoria.py:reportaudit-hardcoded-credential:22"
+  }
+]
