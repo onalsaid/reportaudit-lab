@@ -2,7 +2,6 @@
 
 import hashlib
 import os
-import re
 import sqlite3
 import subprocess
 from contextlib import closing
@@ -15,7 +14,6 @@ NOTIFICATION_API_KEY = os.environ.get("REPORTAUDIT_NOTIFICATION_API_KEY", "")
 SMTP_PASSWORD = os.environ.get("REPORTAUDIT_SMTP_PASSWORD", "")
 
 RUTA_DB = Path(__file__).resolve().parent.parent / "reportes.db"
-NOMBRE_HTML_VALIDO = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\.html")
 
 
 def cargar_configuracion(ruta_config):
@@ -34,9 +32,24 @@ def buscar_reportes_cliente(nombre_cliente, ruta_db=RUTA_DB):
         return cursor.fetchall()
 
 
+def nombre_html_valido(nombre_archivo):
+    """Acepta un nombre HTML simple, sin rutas ni espacios."""
+    if len(nombre_archivo) > 251 or not nombre_archivo.endswith(".html"):
+        return False
+
+    nombre_base = nombre_archivo[:-5]
+    if not nombre_base or not nombre_base.isascii():
+        return False
+
+    if not (nombre_base[0].isalnum() or nombre_base[0] == "_"):
+        return False
+
+    return all(caracter.isalnum() or caracter in "_.-" for caracter in nombre_base)
+
+
 def convertir_a_pdf(nombre_archivo):
     """Solicita la conversión de un archivo HTML a PDF."""
-    if NOMBRE_HTML_VALIDO.fullmatch(nombre_archivo) is None:
+    if not nombre_html_valido(nombre_archivo):
         raise ValueError("Nombre de archivo no válido")
 
     salida = nombre_archivo + ".pdf"
